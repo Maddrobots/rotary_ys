@@ -1,0 +1,44 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import LeaderPhoto from "../components/LeaderPhoto.astro";
+import { getLeaders, getPrograms, telHref } from "../lib/site";
+
+const leaders = await getLeaders();
+const programs = new Map((await getPrograms()).map((program) => [program.slug, program]));
+const rendered = await Promise.all(
+  leaders.map(async (leader) => ({ leader, Content: (await leader.render()).Content }))
+);
+---
+
+<BaseLayout title="Leadership" description="Rotary District 5030 Youth Services leaders, roles, and contact information.">
+  <section class="page-hero">
+    <div class="wrap">
+      <h1>Youth Services leaders</h1>
+      <p>Meet the people who lead district youth programs and find out how to reach them.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap grid grid-2">
+      {rendered.map(({ leader, Content }) => {
+        const program = leader.data.program ? programs.get(leader.data.program) : undefined;
+        return (
+          <article class="card leader-card" id={leader.slug}>
+            <LeaderPhoto name={leader.data.name} photo={leader.data.photo} />
+            <h2>{leader.data.name}</h2>
+            <p class="role">{leader.data.role}</p>
+            {leader.data.club && <p class="meta">{leader.data.club}</p>}
+            <div class="prose">
+              <Content />
+            </div>
+            <ul class="contact-list">
+              {leader.data.email && <li><a href={`mailto:${leader.data.email}`}>{leader.data.email}</a></li>}
+              {leader.data.phone && <li><a href={telHref(leader.data.phone)}>{leader.data.phone}</a></li>}
+              {!leader.data.email && !leader.data.phone && <li><a href="/contact">Send a message</a></li>}
+              {program && <li><a href={`/programs/${program.slug}`}>{program.data.title}</a></li>}
+            </ul>
+          </article>
+        );
+      })}
+    </div>
+  </section>
+</BaseLayout>

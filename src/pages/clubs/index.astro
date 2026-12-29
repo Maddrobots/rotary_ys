@@ -1,0 +1,112 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getClubs, getSettings } from "../../lib/site";
+
+const clubs = await getClubs();
+const settings = await getSettings();
+const cities = [...new Set(clubs.map((club) => club.data.city))].sort();
+const sponsors = [...new Set(clubs.map((club) => club.data.sponsorClub))].sort();
+---
+
+<BaseLayout title="Interact clubs" description="Find Interact clubs in Rotary District 5030 by school, city, or sponsoring Rotary club.">
+  <section class="page-hero">
+    <div class="wrap">
+      <h1>Interact club directory</h1>
+      <p>Search by club, school, city, advisor, or sponsoring Rotary club. New to Interact? <a href="/programs/interact">Learn about the program</a>.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap stack">
+      <form class="filters" id="club-filters" role="search" aria-label="Interact clubs">
+        <div class="field">
+          <label for="club-search">Search clubs</label>
+          <input id="club-search" name="q" type="search" placeholder="School, city, club, or advisor" />
+        </div>
+        <div class="field">
+          <label for="club-city">City</label>
+          <select id="club-city" name="city">
+            <option value="">All cities</option>
+            {cities.map((city) => <option value={city}>{city}</option>)}
+          </select>
+        </div>
+        <div class="field">
+          <label for="club-sponsor">Sponsoring Rotary club</label>
+          <select id="club-sponsor" name="sponsor">
+            <option value="">All sponsors</option>
+            {sponsors.map((sponsor) => <option value={sponsor}>{sponsor}</option>)}
+          </select>
+        </div>
+      </form>
+      {settings.clubDirectoryNote && <p class="notice">{settings.clubDirectoryNote}</p>}
+      <p class="meta" id="club-count" role="status">{clubs.length} {clubs.length === 1 ? "club" : "clubs"}</p>
+      <div class="grid grid-2" id="club-list">
+        {clubs.map((club) => (
+          <article
+            class="card club-card"
+            data-city={club.data.city}
+            data-sponsor={club.data.sponsorClub}
+            data-search={`${club.data.name} ${club.data.school} ${club.data.city} ${club.data.sponsorClub} ${club.data.advisor ?? ""}`.toLowerCase()}
+          >
+            <h2><a href={`/clubs/${club.slug}`}>{club.data.name}</a></h2>
+            <p>{club.data.school} · {club.data.city}</p>
+            <p class="meta">Sponsored by {club.data.sponsorClub}</p>
+            {club.data.advisor && <p class="meta">Advisor: {club.data.advisor}</p>}
+          </article>
+        ))}
+      </div>
+      <div id="club-empty" class="card hidden">
+        <p>No clubs match that search.</p>
+        <button class="btn btn-secondary" type="button" id="club-reset">Clear filters</button>
+      </div>
+      <p class="section-link">Don’t see your school? <a href="/contact?program=Interact">Ask about starting an Interact club</a>.</p>
+    </div>
+  </section>
+  <script>
+    const form = document.querySelector<HTMLFormElement>("#club-filters")!;
+    const search = document.querySelector<HTMLInputElement>("#club-search")!;
+    const city = document.querySelector<HTMLSelectElement>("#club-city")!;
+    const sponsor = document.querySelector<HTMLSelectElement>("#club-sponsor")!;
+    const cards = [...document.querySelectorAll<HTMLElement>(".club-card")];
+    const empty = document.querySelector("#club-empty")!;
+    const count = document.querySelector("#club-count")!;
+
+    function applyFilters() {
+      const terms = search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      let visible = 0;
+      for (const card of cards) {
+        const haystack = card.dataset.search || "";
+        const show =
+          terms.every((term) => haystack.includes(term)) &&
+          (!city.value || card.dataset.city === city.value) &&
+          (!sponsor.value || card.dataset.sponsor === sponsor.value);
+        card.classList.toggle("hidden", !show);
+        if (show) visible += 1;
+      }
+      count.textContent = `${visible} ${visible === 1 ? "club" : "clubs"}`;
+      empty.classList.toggle("hidden", visible !== 0);
+
+      const params = new URLSearchParams();
+      if (search.value.trim()) params.set("q", search.value.trim());
+      if (city.value) params.set("city", city.value);
+      if (sponsor.value) params.set("sponsor", sponsor.value);
+      const query = params.toString();
+      history.replaceState(null, "", query ? `?${query}` : location.pathname);
+    }
+
+    const initial = new URLSearchParams(location.search);
+    search.value = initial.get("q") || "";
+    city.value = initial.get("city") || "";
+    sponsor.value = initial.get("sponsor") || "";
+    if (initial.toString()) applyFilters();
+
+    form.addEventListener("submit", (event) => event.preventDefault());
+    search.addEventListener("input", applyFilters);
+    city.addEventListener("change", applyFilters);
+    sponsor.addEventListener("change", applyFilters);
+    document.querySelector("#club-reset")?.addEventListener("click", () => {
+      form.reset();
+      applyFilters();
+      search.focus();
+    });
+  </script>
+</BaseLayout>

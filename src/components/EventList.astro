@@ -1,0 +1,23 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+  events: CollectionEntry<"events">[];
+}
+
+const rendered = await Promise.all(
+  Astro.props.events.map(async (event) => ({ event, Content: (await event.render()).Content }))
+);
+---
+
+<ul class="event-list">
+  {rendered.map(({ event, Content }) => (
+    <li id={`event-${event.slug}`}>
+      <strong>{event.data.title}</strong>
+      <span class="meta">{event.data.dateLabel}{event.data.location ? ` · ${event.data.location}` : ""}</span>
+      <span>{event.data.summary}</span>
+      {event.body.trim() && <div class="prose"><Content /></div>}
+      {event.data.href && <a href={event.data.href}>Details<span class="sr-only"> for {event.data.title}</span></a>}
+    </li>
+  ))}
+</ul>

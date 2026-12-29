@@ -1,0 +1,132 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { getClubs, getEvents, getLeaders, getPrograms, plainText } from "../lib/site";
+
+const [programs, clubs, leaders, events, pages] = await Promise.all([
+  getPrograms(),
+  getClubs(),
+  getLeaders(),
+  getEvents(),
+  getCollection("pages"),
+]);
+
+type Item = { title: string; type: string; href: string; summary: string; text: string };
+const items: Item[] = [];
+const add = (title: string, type: string, href: string, summary: string, extra = "") =>
+  items.push({ title, type, href, summary, text: plainText(extra) });
+
+for (const entry of programs) {
+  const href = `/programs/${entry.slug}`;
+  add(entry.data.title, "Program", href, entry.data.summary, `${entry.data.shortTitle} ${entry.data.audience} ${entry.body}`);
+  for (const doc of entry.data.documents) add(doc.title, "Document", doc.file, doc.description ?? entry.data.title);
+}
+for (const entry of clubs) {
+  const d = entry.data;
+  add(d.name, "Interact club", `/clubs/${entry.slug}`, `${d.school} · ${d.city}`, `${d.sponsorClub} ${d.advisor ?? ""} ${d.meetingInfo ?? ""} ${entry.body}`);
+  for (const doc of d.documents) add(doc.title, "Document", doc.file, doc.description ?? d.name);
+}
+for (const entry of leaders) {
+  add(entry.data.name, "Leader", `/leaders#${entry.slug}`, entry.data.role, `${entry.data.club ?? ""} ${entry.body}`);
+}
+for (const entry of events) {
+  const d = entry.data;
+  add(d.title, "Event", `/#event-${entry.slug}`, `${d.dateLabel} · ${d.summary}`, `${d.location ?? ""} ${entry.body}`);
+}
+for (const entry of pages) {
+  const d = entry.data;
+  add(d.title, "Page", entry.slug === "home" ? "/" : `/${entry.slug}`, d.description, entry.body);
+  if (d.policyFile) add(d.policyLabel ?? "Youth Protection Policy", "Policy", d.policyFile, d.title, "youth protection policy safety");
+  for (const resource of d.resources) add(resource.title, "Policy and training", resource.url, resource.description ?? d.title, d.title);
+  for (const doc of d.documents) add(doc.title, "Document", doc.file, doc.description ?? d.title);
+}
+add("Interact club directory", "Page", "/clubs", "Find Interact clubs by school, city, or sponsoring Rotary club.");
+---
+
+<BaseLayout title="Search" description="Search District 5030 Youth Services programs, clubs, leaders, and policies.">
+  <section class="page-hero">
+    <div class="wrap">
+      <h1>Search</h1>
+      <p>Find programs, Interact clubs, leaders, and youth protection information.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap stack">
+      <form class="field" id="search-form" role="search" action="/search">
+        <label for="site-search">Search the site</label>
+        <input id="site-search" name="q" type="search" placeholder="Try RYLA, Interact, protection, or a school name" autocomplete="off" />
+      </form>
+      <p class="meta" id="search-count" role="status"></p>
+      <div class="results" id="search-results"></div>
+    </div>
+  </section>
+  <script is:inline type="application/json" id="search-index" set:html={JSON.stringify(items).replace(/</g, "\\u003c")}></script>
+  <script>
+    type Item = { title: string; type: string; href: string; summary: string; text: string };
+    const items: Item[] = JSON.parse(document.querySelector("#search-index")!.textContent || "[]");
+    const input = document.querySelector<HTMLInputElement>("#site-search")!;
+    const results = document.querySelector<HTMLElement>("#search-results")!;
+    const count = document.querySelector<HTMLElement>("#search-count")!;
+
+    const el = (tag: string, text: string, className?: string) => {
+      const node = document.createElement(tag);
+      node.textContent = text;
+      if (className) node.className = className;
+      return node;
+    };
+
+    function score(item: Item, terms: string[]) {
+      const title = item.title.toLowerCase();
+      const summary = `${item.type} ${item.summary}`.toLowerCase();
+      const body = item.text.toLowerCase();
+      let total = 0;
+      for (const term of terms) {
+        if (title.includes(term)) total += 10;
+        else if (summary.includes(term)) total += 4;
+        else if (body.includes(term)) total += 1;
+        else return 0;
+      }
+      return total;
+    }
+
+    function render(query: string) {
+      const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      const matches = terms.length
+        ? items
+            .map((item) => ({ item, rank: score(item, terms) }))
+            .filter((match) => match.rank > 0)
+            .sort((a, b) => b.rank - a.rank)
+            .map((match) => match.item)
+        : items;
+
+      count.textContent = !terms.length
+        ? "Browse everything on the site"
+        : matches.length
+          ? `${matches.length} ${matches.length === 1 ? "result" : "results"}`
+          : `No matches for “${query.trim()}”.`;
+
+      results.replaceChildren(
+        ...matches.map((item) => {
+          const article = document.createElement("article");
+          article.className = "result-item";
+          const heading = document.createElement("h2");
+          const link = document.createElement("a");
+          link.href = item.href;
+          link.textContent = item.title;
+          heading.append(link);
+          article.append(el("p", item.type, "meta"), heading, el("p", item.summary));
+          return article;
+        })
+      );
+    }
+
+    input.value = new URLSearchParams(location.search).get("q") || "";
+    render(input.value);
+    input.addEventListener("input", () => {
+      render(input.value);
+      const q = input.value.trim();
+      history.replaceState(null, "", q ? `?q=${encodeURIComponent(q)}` : location.pathname);
+    });
+    document.querySelector("#search-form")!.addEventListener("submit", (event) => event.preventDefault());
+  </script>
+</BaseLayout>

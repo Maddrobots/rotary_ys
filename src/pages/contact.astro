@@ -1,0 +1,125 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { getPage, getPrograms, getSettings, telHref } from "../lib/site";
+
+const page = await getPage("contact");
+const { Content } = await page.render();
+const settings = await getSettings();
+const programs = await getPrograms();
+const topics = [...programs.map((program) => program.data.shortTitle), "Volunteering", "Youth Protection"];
+---
+
+<BaseLayout title={page.data.title} description={page.data.description}>
+  <section class="page-hero">
+    <div class="wrap">
+      <h1>{page.data.title}</h1>
+      <div class="prose"><Content /></div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap content-layout">
+      <form
+        class="card stack"
+        id="contact-form"
+        method="post"
+        action={settings.formEndpoint}
+        data-email={settings.contactEmail}
+        data-endpoint={settings.formEndpoint}
+      >
+        <div class="field">
+          <label for="name">Name</label>
+          <input id="name" name="name" required autocomplete="name" />
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" required autocomplete="email" />
+        </div>
+        <div class="field">
+          <label for="program">Program <span class="optional">(optional)</span></label>
+          <select id="program" name="program">
+            <option value="">General question</option>
+            {topics.map((topic) => <option value={topic}>{topic}</option>)}
+          </select>
+        </div>
+        <div class="field">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="6" required></textarea>
+        </div>
+        {settings.formEndpoint && (
+          <div hidden>
+            <label for="_gotcha">Leave this blank</label>
+            <input id="_gotcha" name="_gotcha" tabindex="-1" autocomplete="off" />
+          </div>
+        )}
+        <div class="form-actions">
+          <button class="btn btn-gold" type="submit">Send message</button>
+        </div>
+        <p id="form-status" class="notice hidden" role="status"></p>
+      </form>
+      <aside class="card">
+        <h2>Direct contacts</h2>
+        <dl class="details">
+          <dt>Youth Services</dt>
+          <dd>
+            <a href={`mailto:${settings.contactEmail}`}>{settings.contactEmail}</a>
+            {settings.contactPhone && <><br /><a href={telHref(settings.contactPhone)}>{settings.contactPhone}</a></>}
+          </dd>
+          {programs.filter((program) => program.data.email).map((program) => (
+            <>
+              <dt>{program.data.title}</dt>
+              <dd><a href={`mailto:${program.data.email}`}>{program.data.email}</a></dd>
+            </>
+          ))}
+        </dl>
+        <p class="notice">Please do not include sensitive youth protection details in this form. Use the <a href="/youth-protection">Youth Protection contacts</a>.</p>
+      </aside>
+    </div>
+  </section>
+  <script>
+    const form = document.querySelector<HTMLFormElement>("#contact-form")!;
+    const status = document.querySelector<HTMLElement>("#form-status")!;
+    const select = document.querySelector<HTMLSelectElement>("#program")!;
+    const button = form.querySelector<HTMLButtonElement>("button[type=submit]")!;
+    const inbox = form.dataset.email || "";
+    const endpoint = form.dataset.endpoint;
+
+    const requested = new URLSearchParams(location.search).get("program");
+    if (requested && [...select.options].some((option) => option.value === requested)) select.value = requested;
+
+    function show(message: string) {
+      status.textContent = message;
+      status.classList.remove("hidden");
+    }
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const data = new FormData(form);
+      if (data.get("_gotcha")) return;
+      const name = String(data.get("name") || "");
+      const email = String(data.get("email") || "");
+      const program = String(data.get("program") || "General question");
+      const message = String(data.get("message") || "");
+      const subject = `Youth Services inquiry: ${program}`;
+
+      if (endpoint) {
+        button.disabled = true;
+        data.set("_subject", subject);
+        try {
+          const response = await fetch(endpoint, { method: "POST", body: data, headers: { Accept: "application/json" } });
+          if (!response.ok) throw new Error(String(response.status));
+          form.reset();
+          show("Thank you. Your message has been sent.");
+        } catch {
+          show(`Your message could not be sent. Please email ${inbox}.`);
+        } finally {
+          button.disabled = false;
+        }
+        return;
+      }
+
+      const body = `Name: ${name}\nEmail: ${email}\nProgram: ${program}\n\n${message}`;
+      window.location.href = `mailto:${inbox}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      show(`Your email app should open with the message ready to send. If it does not, write to ${inbox}.`);
+    });
+  </script>
+</BaseLayout>

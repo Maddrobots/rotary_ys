@@ -1,0 +1,108 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import EventList from "../components/EventList.astro";
+import LeaderPhoto from "../components/LeaderPhoto.astro";
+import Media from "../components/Media.astro";
+import { getEvents, getLeaders, getPage, getPrograms } from "../lib/site";
+
+const home = await getPage("home");
+const programs = (await getPrograms()).filter((program) => program.data.featured);
+const leaders = await getLeaders();
+const events = await getEvents();
+const { Content } = await home.render();
+const hasMedia = home.data.photos.length + home.data.documents.length + home.data.videos.length > 0;
+---
+
+<BaseLayout title={home.data.title} description={home.data.description}>
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Rotary District 5030</p>
+      <h1>{home.data.headline ?? home.data.title}</h1>
+      <div class="prose">
+        <Content />
+      </div>
+      <div class="hero-actions">
+        {programs.map((program, index) => (
+          <a class:list={["btn", index === 0 ? "btn-gold" : "btn-light"]} href={`/programs/${program.slug}`}>
+            {program.data.shortTitle}
+          </a>
+        ))}
+        <a class="btn btn-outline" href="/youth-protection">Youth Protection</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>Programs</h2>
+      <p class="lede">Start with the program that fits the student, then contact a Rotary club or district leader.</p>
+      <div class="grid grid-3">
+        {programs.map((program) => (
+          <article class="card program-card">
+            <p class="tag">Ages {program.data.ages}</p>
+            <h3><a href={`/programs/${program.slug}`}>{program.data.title}</a></h3>
+            <p>{program.data.summary}</p>
+            <p class="meta">{program.data.audience}</p>
+            <a class="card-link" href={`/programs/${program.slug}`}>Learn more<span class="sr-only"> about {program.data.title}</span></a>
+          </article>
+        ))}
+      </div>
+      <p class="section-link"><a href="/clubs">Find an Interact club near you →</a></p>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class:list={["wrap", "grid", events.length > 0 && "grid-2"]}>
+      <div>
+        <h2>Keeping young people safe</h2>
+        <p class="lede">
+          Parents and Rotarians can open the current district policy, training links, and Youth Protection contacts from any page.
+        </p>
+        <a class="btn btn-gold" href="/youth-protection">Read safety information</a>
+      </div>
+      {events.length > 0 && (
+        <div class="card" id="events">
+          <h3>Upcoming dates</h3>
+          <EventList events={events} />
+        </div>
+      )}
+    </div>
+  </section>
+
+  {hasMedia && (
+    <section class="section">
+      <div class="wrap">
+        <Media photos={home.data.photos} documents={home.data.documents} videos={home.data.videos} />
+      </div>
+    </section>
+  )}
+
+  {leaders.length > 0 && (
+    <section class="section">
+      <div class="wrap">
+        <h2>Youth Services leaders</h2>
+        <div class="grid grid-3">
+          {leaders.map((leader) => (
+            <article class="card">
+              <LeaderPhoto name={leader.data.name} photo={leader.data.photo} />
+              <h3><a href={`/leaders#${leader.slug}`}>{leader.data.name}</a></h3>
+              <p>{leader.data.role}</p>
+              {leader.data.club && <p class="meta">{leader.data.club}</p>}
+            </article>
+          ))}
+        </div>
+        <p class="section-link"><a href="/leaders">View the leadership directory →</a></p>
+      </div>
+    </section>
+  )}
+
+  <section class="section section-cta">
+    <div class="wrap cta-inner">
+      <div>
+        <h2>Want to learn more or help?</h2>
+        <p>Parents, students, and Rotarians can ask a question or offer to volunteer.</p>
+      </div>
+      <a class="btn btn-gold" href="/contact">Get in touch</a>
+    </div>
+  </section>
+</BaseLayout>

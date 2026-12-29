@@ -1,0 +1,14 @@
+---
+import { initials } from "../lib/site";
+
+interface Props {
+  name: string;
+  photo?: string;
+}
+
+const { name, photo } = Astro.props;
+---
+
+<div class="leader-photo">
+  {photo ? <img src={photo} alt={name} loading="lazy" /> : <span aria-hidden="true">{initials(name)}</span>}
+</div>

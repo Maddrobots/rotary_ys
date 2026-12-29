@@ -1,0 +1,52 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Media from "../../components/Media.astro";
+import { getClubs } from "../../lib/site";
+
+export async function getStaticPaths() {
+  const clubs = await getClubs();
+  return clubs.map((club) => ({
+    params: { slug: club.slug },
+    props: { club },
+  }));
+}
+
+const { club } = Astro.props;
+const { Content } = await club.render();
+---
+
+<BaseLayout title={club.data.name} description={`${club.data.name} at ${club.data.school} in ${club.data.city}.`}>
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="breadcrumb"><a href="/clubs">← Interact club directory</a></p>
+      <h1>{club.data.name}</h1>
+      <p>{club.data.school} · {club.data.city}</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap content-layout">
+      <div>
+        <div class="prose">
+          <Content />
+        </div>
+        <Media photos={club.data.photos} documents={club.data.documents} videos={club.data.videos} />
+      </div>
+      <aside class="card">
+        <h2>Club details</h2>
+        <dl class="details">
+          <dt>School</dt>
+          <dd>{club.data.school}</dd>
+          <dt>City</dt>
+          <dd><a href={`/clubs?city=${encodeURIComponent(club.data.city)}`}>{club.data.city}</a></dd>
+          <dt>Sponsoring Rotary club</dt>
+          <dd>{club.data.sponsorClub}</dd>
+          {club.data.advisor && <><dt>Advisor</dt><dd>{club.data.advisor}</dd></>}
+          {club.data.meetingInfo && <><dt>Meetings</dt><dd>{club.data.meetingInfo}</dd></>}
+          {club.data.email && <><dt>Email</dt><dd><a href={`mailto:${club.data.email}`}>{club.data.email}</a></dd></>}
+          {club.data.website && <><dt>Website</dt><dd><a href={club.data.website}>Club website</a></dd></>}
+        </dl>
+        <a class="btn btn-secondary" href="/contact?program=Interact">Ask about this club</a>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>

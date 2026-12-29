@@ -1,0 +1,59 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { videoEmbed } from "../lib/site";
+
+type MediaFields = Pick<CollectionEntry<"programs">["data"], "photos" | "documents" | "videos">;
+type Props = Partial<MediaFields>;
+
+const { photos = [], documents = [], videos = [] } = Astro.props;
+---
+
+{documents.length > 0 && (
+  <section class="media-block">
+    <h2>Documents</h2>
+    <ul class="link-list">
+      {documents.map((doc) => (
+        <li>
+          <a href={doc.file}>{doc.title}</a>
+          {doc.description && <span class="meta">{doc.description}</span>}
+        </li>
+      ))}
+    </ul>
+  </section>
+)}
+
+{photos.length > 0 && (
+  <section class="media-block">
+    <h2>Photos</h2>
+    <div class="gallery">
+      {photos.map((photo) => (
+        <figure>
+          <a href={photo.image}><img src={photo.image} alt={photo.alt} loading="lazy" /></a>
+          {photo.caption && <figcaption>{photo.caption}</figcaption>}
+        </figure>
+      ))}
+    </div>
+  </section>
+)}
+
+{videos.length > 0 && (
+  <section class="media-block">
+    <h2>Videos</h2>
+    {videos.map((video) => {
+      const embed = video.url ? videoEmbed(video.url) : undefined;
+      return (
+        <figure class="video">
+          <h3>{video.title}</h3>
+          {video.file ? (
+            <video controls preload="metadata" src={video.file}></video>
+          ) : embed ? (
+            <iframe src={embed} title={video.title} loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>
+          ) : video.url ? (
+            <a href={video.url}>Watch {video.title}</a>
+          ) : null}
+          {video.caption && <figcaption>{video.caption}</figcaption>}
+        </figure>
+      );
+    })}
+  </section>
+)}

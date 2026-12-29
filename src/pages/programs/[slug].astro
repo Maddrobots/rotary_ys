@@ -1,0 +1,74 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import EventList from "../../components/EventList.astro";
+import LeaderPhoto from "../../components/LeaderPhoto.astro";
+import Media from "../../components/Media.astro";
+import { getEvents, getLeaders, getPrograms, telHref } from "../../lib/site";
+
+export async function getStaticPaths() {
+  const programs = await getPrograms();
+  return programs.map((program) => ({
+    params: { slug: program.slug },
+    props: { program },
+  }));
+}
+
+const { program } = Astro.props;
+const { Content } = await program.render();
+const leaders = (await getLeaders()).filter((leader) => leader.data.program === program.slug);
+const events = (await getEvents()).filter((event) => event.data.program === program.slug);
+const contactHref = `/contact?program=${encodeURIComponent(program.data.shortTitle)}`;
+---
+
+<BaseLayout title={program.data.title} description={program.data.summary}>
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="tag">Ages {program.data.ages}</p>
+      <h1>{program.data.title}</h1>
+      <p>{program.data.summary}</p>
+      <div class="hero-actions">
+        {program.slug === "interact" && <a class="btn btn-gold" href="/clubs">Find a club</a>}
+        {program.data.website && <a class="btn btn-gold" href={program.data.website}>Program website</a>}
+        {program.data.email && <a class="btn btn-secondary" href={`mailto:${program.data.email}`}>Email the program</a>}
+        <a class="btn btn-secondary" href={contactHref}>Ask a question</a>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap content-layout">
+      <div>
+        <div class="prose">
+          <Content />
+        </div>
+        <Media photos={program.data.photos} documents={program.data.documents} videos={program.data.videos} />
+      </div>
+      <aside class="stack">
+        <div class="card">
+          <h2>At a glance</h2>
+          <dl class="details">
+            <dt>Ages</dt>
+            <dd>{program.data.ages}</dd>
+            <dt>Who it is for</dt>
+            <dd>{program.data.audience}</dd>
+          </dl>
+          <a href="/youth-protection">Youth Protection information</a>
+        </div>
+        {events.length > 0 && (
+          <div class="card">
+            <h2>Dates</h2>
+            <EventList events={events} />
+          </div>
+        )}
+        {leaders.map((leader) => (
+          <div class="card">
+            <LeaderPhoto name={leader.data.name} photo={leader.data.photo} />
+            <h3><a href={`/leaders#${leader.slug}`}>{leader.data.name}</a></h3>
+            <p>{leader.data.role}</p>
+            {leader.data.email && <p><a href={`mailto:${leader.data.email}`}>{leader.data.email}</a></p>}
+            {leader.data.phone && <p><a href={telHref(leader.data.phone)}>{leader.data.phone}</a></p>}
+          </div>
+        ))}
+      </aside>
+    </div>
+  </section>
+</BaseLayout>

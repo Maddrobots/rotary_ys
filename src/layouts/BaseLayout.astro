@@ -1,0 +1,110 @@
+---
+import "../styles/global.css";
+import { getPrograms, getSettings, telHref } from "../lib/site";
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const settings = await getSettings();
+const programs = await getPrograms();
+const { title, description = settings.footerText } = Astro.props;
+const path = Astro.url.pathname.replace(/\.html$/, "").replace(/\/index$/, "").replace(/\/$/, "") || "/";
+
+const links = [
+  { href: "/", label: "Home" },
+  ...programs.map((program) => ({ href: `/programs/${program.slug}`, label: program.data.shortTitle })),
+  { href: "/clubs", label: "Club directory" },
+  { href: "/leaders", label: "Leaders" },
+  { href: "/contact", label: "Contact" },
+];
+
+const isCurrent = (href: string) => (href === "/" ? path === "/" : path === href || path.startsWith(`${href}/`));
+const canonical = Astro.site ? new URL(path, Astro.site).href : undefined;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} · {settings.siteName}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#17458f" />
+    <meta property="og:title" content={`${title} · ${settings.siteName}`} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    {canonical && <link rel="canonical" href={canonical} />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/">
+          {settings.siteName}
+          <span>{settings.tagline}</span>
+        </a>
+        <div class="header-tools">
+          <a class="protect-link" href="/youth-protection" aria-current={isCurrent("/youth-protection") ? "page" : undefined}>
+            Youth Protection
+          </a>
+          <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
+        </div>
+        <nav class="nav" id="main-nav" aria-label="Main">
+          {links.map((link) => (
+            <a href={link.href} aria-current={isCurrent(link.href) ? "page" : undefined}>
+              {link.label}
+            </a>
+          ))}
+          <a href="/search" aria-current={isCurrent("/search") ? "page" : undefined}>Search</a>
+        </nav>
+      </div>
+    </header>
+    <main id="content">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="wrap footer-grid">
+        <div>
+          <strong>{settings.siteName}</strong>
+          <p>{settings.footerText}</p>
+          <p><a href={`mailto:${settings.contactEmail}`}>{settings.contactEmail}</a></p>
+          {settings.contactPhone && <p><a href={telHref(settings.contactPhone)}>{settings.contactPhone}</a></p>}
+        </div>
+        <div>
+          <strong>Programs</strong>
+          {programs.map((program) => <p><a href={`/programs/${program.slug}`}>{program.data.title}</a></p>)}
+          <p><a href="/clubs">Interact club directory</a></p>
+        </div>
+        <div>
+          <strong>Help</strong>
+          <p><a href="/youth-protection">Youth Protection</a></p>
+          <p><a href="/leaders">Leadership directory</a></p>
+          <p><a href="/contact">Contact and volunteering</a></p>
+          {settings.districtUrl && <p><a href={settings.districtUrl}>District 5030 home</a></p>}
+        </div>
+      </div>
+    </footer>
+    <script>
+      const header = document.querySelector<HTMLElement>(".site-header");
+      const toggle = document.querySelector<HTMLButtonElement>(".menu-toggle");
+      if (header && toggle) {
+        header.classList.add("has-menu");
+        toggle.addEventListener("click", () => {
+          const open = toggle.getAttribute("aria-expanded") !== "true";
+          toggle.setAttribute("aria-expanded", String(open));
+          toggle.textContent = open ? "Close" : "Menu";
+          header.classList.toggle("menu-open", open);
+        });
+      }
+    </script>
+  </body>
+</html>

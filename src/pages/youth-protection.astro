@@ -1,0 +1,62 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Media from "../components/Media.astro";
+import { getLeaders, getPage, telHref } from "../lib/site";
+
+const page = await getPage("youth-protection");
+const { Content } = await page.render();
+const officers = (await getLeaders()).filter((leader) => leader.data.youthProtection);
+const { policyFile, policyLabel, resources } = page.data;
+---
+
+<BaseLayout title={page.data.title} description={page.data.description}>
+  <section class="page-hero">
+    <div class="wrap">
+      <h1>{page.data.title}</h1>
+      <p>{page.data.description}</p>
+      {policyFile && (
+        <div class="hero-actions">
+          <a class="btn btn-gold" href={policyFile}>Download the policy (PDF)</a>
+        </div>
+      )}
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap content-layout">
+      <div>
+        <div class="prose">
+          <Content />
+        </div>
+        {(policyFile || resources.length > 0) && (
+          <section class="media-block">
+            <h2>Policy and training</h2>
+            <ul class="link-list">
+              {policyFile && (
+                <li><a href={policyFile}>{policyLabel ?? "Youth Protection Policy"}</a></li>
+              )}
+              {resources.map((resource) => (
+                <li>
+                  <a href={resource.url}>{resource.title}</a>
+                  {resource.description && <span class="meta">{resource.description}</span>}
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+        <Media photos={page.data.photos} documents={page.data.documents} videos={page.data.videos} />
+      </div>
+      <aside class="card">
+        <h2>Youth Protection contacts</h2>
+        {officers.map((officer) => (
+          <p>
+            <strong>{officer.data.name}</strong><br />
+            {officer.data.role}<br />
+            {officer.data.phone && <span><a href={telHref(officer.data.phone)}>{officer.data.phone}</a><br /></span>}
+            {officer.data.email && <a href={`mailto:${officer.data.email}`}>{officer.data.email}</a>}
+          </p>
+        ))}
+        {officers.length === 0 && <p><a href="/contact?program=Youth%20Protection">Contact Youth Services</a></p>}
+      </aside>
+    </div>
+  </section>
+</BaseLayout>
