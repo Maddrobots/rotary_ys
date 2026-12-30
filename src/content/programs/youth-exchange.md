@@ -1,7 +1,8 @@
 ---
 title: Rotary Youth Exchange
 shortTitle: Youth Exchange
-summary: Short-term and longer exchange experiences for high school students, with Rotary oversight, host families, and youth protection screening.
+summary: Short-term/summer exchange experiences for high school students, with
+  Rotary oversight, host families, and youth protection screening.
 audience: High school students, host families, and Rotary clubs
 ages: 15–18
 website: https://www.rotaryyouth5030.org/
