@@ -1,8 +1,8 @@
 ---
 title: District 5030 Youth Programs
 headline: Youth Programs for students, families, and clubs
-description: Rotary District 5030 programs for young people, families, Interact
-  clubs, and the volunteers who support them.
+description: Rotary District 5030 programs for young people, families, and the
+  volunteers who support them.
 photos:
   - image: /uploads/ryla-ropes-course.jpg
     alt: Two students in helmets and harnesses on the RYLA "High V" course
