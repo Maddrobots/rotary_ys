@@ -1,8 +1,9 @@
 ---
 title: Youth Protection
-description: Safety policies, training links, and contacts for Rotary District 5030 youth programs.
-policyFile: /documents/Youth-Protection-Policy-2024-25.pdf
-policyLabel: District 5030 Youth Protection Policy, 2024–25 (PDF)
+description: Safety policies, training links, and contacts for Rotary District
+  5030 youth programs.
+policyFile: /uploads/youth-protection-policy-2026-27.docx
+policyLabel: "District 5030 Youth Protection Policy, 2026-27 "
 resources:
   - title: Rotary International Youth Protection Guide
     url: https://my.rotary.org/en/document/rotary-youth-protection-guide
