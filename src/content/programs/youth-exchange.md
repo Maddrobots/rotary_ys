@@ -8,6 +8,19 @@ website: https://www.rotaryyouth5030.org/
 email: marilyne5030rye@gmail.com
 order: 2
 featured: true
+photos:
+  - image: /uploads/youth-exchange-flags.jpg
+    alt: Youth Exchange students holding national flags beside the water
+    caption: Youth Exchange students with flags from their home countries
+  - image: /uploads/youth-exchange-host-family.jpg
+    alt: An exchange student standing outdoors with a host family
+    caption: An exchange student with a host family
+  - image: /uploads/youth-exchange-brussels.jpg
+    alt: A host family with an exchange student in a historic European square
+    caption: A host family with an exchange student in Brussels
+  - image: /uploads/youth-exchange-gathering.jpg
+    alt: Exchange students and hosts gathered on a patio
+    caption: Exchange students and hosts together
 ---
 
 Rotary Youth Exchange lets students live with a host family, learn another culture, and serve as youth ambassadors. District 5030 currently offers a summer program of about three to four weeks, with exchanges typically running from mid-June through August.

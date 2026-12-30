@@ -1,6 +1,6 @@
 backend:
   name: github
-  repo: OWNER/rotary_ys
+  repo: Maddrobots/rotary_ys
   branch: main
   auth_endpoint: api/auth
 

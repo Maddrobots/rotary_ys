@@ -8,6 +8,16 @@ website: https://www.rylanw.org/
 email: rylanorthwest@gmail.com
 order: 1
 featured: true
+photos:
+  - image: /uploads/ryla-ropes-course.jpg
+    alt: Two students in helmets and harnesses on a RYLA ropes course
+    caption: RYLA students on the ropes course
+  - image: /uploads/ryla-certificate.jpg
+    alt: RYLA Northwest staff handing a certificate to students in a lodge
+    caption: RYLA Northwest staff recognizing students
+  - image: /uploads/ryla-flamin-tigers.jpg
+    alt: RYLA students posing with a Flamin Tigers sign
+    caption: RYLA students with their Flamin' Tigers team sign
 ---
 
 Rotary Youth Leadership Awards (RYLA) is Rotary’s leadership experience for young people. RYLA Northwest has served thousands of students since 1969 and is operated with partner districts, including District 5030.

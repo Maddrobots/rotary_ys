@@ -31,6 +31,7 @@ On the live site, the change appears a minute or two later.
 The home page, Youth Protection page, programs, and clubs each have **Photos**, **Documents**, and **Videos** sections. These only appear on the site when something has been added.
 
 - Give every photo a short description of what it shows.
+- To swap a photo, open that photo, choose **Choose different image**, then pick a new file from the media library or upload one.
 - Resize large photos to about 1600 pixels wide before uploading.
 - For videos, paste a YouTube or Vimeo link when possible. Uploaded video files should be short clips under 25 MB.
 
