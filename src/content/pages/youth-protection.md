@@ -14,6 +14,9 @@ resources:
   - title: District 5030 policy manual
     url: https://district5030.org/wp-content/uploads/2026/05/D5030-Policy-Manual_Bylaws_June-9_2025.pdf
     description: District bylaws and policies.
+documents:
+  - title: Club Compliance Form 2026-27
+    file: /uploads/club-compliance-form.docx
 ---
 
 The safety of young people comes first. Every District 5030 club that works with youth is expected to follow the district Youth Protection Policy, Rotary International’s Statement of Conduct for Working with Youth, and the screening rules for volunteers who have frequent contact with young people.
