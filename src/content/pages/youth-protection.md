@@ -25,10 +25,14 @@ Parents, students, Rotarians, and volunteers can reach our Youth Protection page
 
 ## What volunteers need before working with youth
 
-Volunteers with frequent and recurring contact with youth must complete a volunteer application, interviews, reference checks, background checks, and Youth Protection Awareness training. Background Checks and Training requirements are refreshed every three years. A Youth Protection Officer can confirm whether a volunteer is currently cleared.
+Volunteers with frequent or recurring contact with youth must complete a screening and training process including a volunteer application, personal interview, personal references, background checks, and Youth Protection Awareness training. Background checks and training requirements are refreshed every three years. A Youth Protection Officer can confirm whether a volunteer is currently qualified.
 
 ## If you have a concern
 
-If you believe a young person is unsafe, contact emergency services first when there is immediate danger. Then contact the District Youth Protection Officer so the district can follow its reporting and response procedures.
+If you believe that a young person is a victim of abuse or neglect or is in imminent risk of serious harm, **first contact The Department of Children, Youth, and Families (DCYF):**
 
-Do not post details about a youth protection concern in a public form or on social media.
+Find your [local office number ](https://www.dcyf.wa.gov/safety/report-abuse)to report abuse or neglect in your area or use the **DCYF Hotline** - call **1-866-363-4276**, Washington State's toll-free, 24-hour, 7 day-a-week hotline that will connect you directly to the appropriate local office to report suspected child abuse or neglect.
+
+**Then report** the incident to the applicable program Youth Protection Officer or to the District 5030 Youth Protection Officer and follow the procedures listed in Appendix B of the District 5030 Youth Protection Policy.
+
+Do not discuss  the incident with others or post details about a youth protection concern in a public form or on social media.
