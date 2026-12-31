@@ -1,7 +1,7 @@
 ---
 title: Youth Protection
 description: Safety policies, training links, and contacts for Rotary District
-  5030 youth programs.
+  5030 Youth Protection Officers.
 policyFile: /uploads/youth-protection-policy-2026-27.docx
 policyLabel: "District 5030 Youth Protection Policy, 2026-27 "
 resources:
@@ -16,13 +16,16 @@ documents:
     file: /uploads/club-compliance-form.docx
 ---
 
-The safety of young people comes first. Every District 5030 club that works with youth is expected to follow the district Youth Protection Policy, Rotary International’s Statement of Conduct for Working with Youth, and the screening rules for volunteers who have frequent contact with young people.
 
-Parents, students, Rotarians, and advisors can reach this page from the Youth Protection link at the top of every page.
+## ROTARY INTERNATIONAL’S STATEMENT OF CONDUCT FOR WORKING WITH YOUTH
+
+Rotary International strives to create and maintain a safe environment for all youth who participate in Rotary activities. To the best of their ability, Rotarians, Rotarians’spouses and partners, and other volunteers must safeguard the children and young people they come into contact with and protect them from physical, sexual, and emotional abuse. 
+
+Parents, students, Rotarians, and volunteers can reach our Youth Protection page from the Youth Protection link at the top of every page.
 
 ## What volunteers need before working with youth
 
-Volunteers with frequent and recurring contact with youth generally must complete a volunteer application, interviews, reference checks, a background check, and Youth Protection awareness training. Screening is refreshed on the district’s required cycle. A Youth Protection Officer can confirm whether a volunteer is currently cleared.
+Volunteers with frequent and recurring contact with youth must complete a volunteer application, interviews, reference checks, background checks, and Youth Protection Awareness training. Background Checks and Training requirements are refreshed every three years. A Youth Protection Officer can confirm whether a volunteer is currently cleared.
 
 ## If you have a concern
 
