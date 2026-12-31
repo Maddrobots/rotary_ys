@@ -1,6 +1,7 @@
 ---
-name: Youth Exchange Chair
+name: Marilyn Edlund
 role: Rotary Youth Exchange Chair
+club: Renton Rotary Club
 program: youth-exchange
 email: marilyne5030rye@gmail.com
 photo: /uploads/m800096963.jpg
