@@ -11,9 +11,6 @@ resources:
   - title: Rotary Youth Protection training resources
     url: https://my.rotary.org/en/learning-reference/learn-topic/youth-protection
     description: Training materials for volunteers who work with youth.
-  - title: District 5030 policy manual
-    url: https://district5030.org/wp-content/uploads/2026/05/D5030-Policy-Manual_Bylaws_June-9_2025.pdf
-    description: District bylaws and policies.
 documents:
   - title: Club Compliance Form 2026-27
     file: /uploads/club-compliance-form.docx
