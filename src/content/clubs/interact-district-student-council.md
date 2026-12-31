@@ -1,6 +1,6 @@
 ---
-name: Interact District 5030 Student Council
-school: District-wide student council
+name: Interact District Council
+school: "District-wide "
 city: District 5030
 sponsorClub: Rotary District 5030
 meetingInfo: Student-led council connecting Interact clubs across the district.
