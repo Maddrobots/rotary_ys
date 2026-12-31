@@ -1,7 +1,7 @@
 ---
 name: Mike Madden
 role: District Youth Service Chair
-club: Rotary Club of University Sunrise
+club: Uinversity Sunrise Rotary Club
 email: mikeminseattle@gmail.com
 phone: (206) 790-6749
 photo: /uploads/img_0127-2-.jpg
