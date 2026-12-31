@@ -1,7 +1,10 @@
 ---
 title: Youth Protection
-description: Safety policies, training links, and contacts for Rotary District
+description: >-
+  Youth Protection policies, training links, and contacts for Rotary District
   5030 Youth Protection Officers.
+
+  Every District 5030 Rotary and Rotaract Club is required to adopt the District 5030 Youth Protection Policy annually.
 policyFile: /uploads/youth-protection-policy-2026-27.docx
 policyLabel: "District 5030 Youth Protection Policy, 2026-27 "
 resources:
@@ -35,4 +38,4 @@ Find your [local office number ](https://www.dcyf.wa.gov/safety/report-abuse)t
 
 **Then report** the incident to the applicable program Youth Protection Officer or to the District 5030 Youth Protection Officer and follow the procedures listed in Appendix B of the District 5030 Youth Protection Policy.
 
-Do not discuss  the incident with others or post details about a youth protection concern in a public form or on social media.
+Do not discuss  the incident with others or post details about a youth protection concern in a public forum or on social media.
