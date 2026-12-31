@@ -16,6 +16,9 @@ photos:
     caption: Woodinville Interact Club with sponsoring Rotarians
   - image: /uploads/youth-exchange-host-family.jpg
     alt: Youoth Exchange Host Family
+documents:
+  - title: Defining "Youth"
+    file: /uploads/defining_youth_young_person_and_young_leader_in_rotary-en-261231.pdf
 ---
 [Rotary District 5030 Youth Programs help young people in our communities grow as leaders, serve their neighbors, and take part in safe, well-run programs.
 
