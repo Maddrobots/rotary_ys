@@ -13,7 +13,7 @@ resources:
     description: Rotary's guidance for keeping young people safe in Rotary programs.
   - title: Rotary Youth Protection training resources
     url: https://my.rotary.org/en/learning-reference/learn-topic/youth-protection
-    description: Training materials for volunteers who work with youth.
+    description: Find resources for Youth Protection training here.
 documents:
   - title: Club Compliance Form 2026-27
     file: /uploads/club-compliance-form.docx
